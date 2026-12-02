@@ -20,11 +20,15 @@ export function isCreditEnabled(settings = {}) {
 }
 
 export function isHeaderTransparentEnabled(settings = {}) {
-	return !isCenteredHeaderEnabled(settings) && getFeatureFlag(settings, 'is_header_transparent', false) === true;
+	return getFeatureFlag(settings, 'is_header_transparent', false) === true;
 }
 
 export function isCenteredHeaderEnabled(settings = {}) {
 	return getFeatureFlag(settings, 'header_variant', 'standard') === 'centered';
+}
+
+export function isMultibrandHeaderEnabled(settings = {}) {
+	return getFeatureFlag(settings, 'header_variant', 'standard') === 'multibrand';
 }
 
 export function isRandomDealerOrderEnabled(settings = {}) {
